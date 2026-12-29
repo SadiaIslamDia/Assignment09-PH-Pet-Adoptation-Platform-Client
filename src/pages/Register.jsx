@@ -4,8 +4,10 @@ import { useForm } from 'react-hook-form';
 import { UserPlus } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 
 export default function Register() {
+  useDocumentTitle('Register');
   const { registerUser } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, PawPrint } from 'lucide-react';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 
 export default function NotFound() {
+  useDocumentTitle('Page Not Found');
   return (
     <section className="flex min-h-[75vh] flex-col items-center justify-center px-4 text-center">
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-100 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">

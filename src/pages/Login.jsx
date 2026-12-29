@@ -4,8 +4,10 @@ import { useForm } from 'react-hook-form';
 import { LogIn } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 
 export default function Login() {
+  useDocumentTitle('Login');
   const { user, loginUser, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();

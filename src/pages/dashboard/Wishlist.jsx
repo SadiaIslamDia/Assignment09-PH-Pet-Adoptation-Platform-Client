@@ -3,11 +3,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Eye, HeartOff } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { Spinner } from '../../components/common/Spinner';
 import { EmptyState, ErrorState } from '../../components/common/StateMessage';
 import PetImage from '../../components/common/PetImage';
 
 export default function Wishlist() {
+  useDocumentTitle('Wishlist');
   const queryClient = useQueryClient();
 
   const {

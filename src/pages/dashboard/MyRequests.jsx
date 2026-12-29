@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion';
 import { Eye, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { Spinner } from '../../components/common/Spinner';
 import { EmptyState, ErrorState } from '../../components/common/StateMessage';
 import ConfirmDeleteModal from '../../components/pets/ConfirmDeleteModal';
@@ -16,6 +17,7 @@ const STATUS_BADGE = {
 };
 
 export default function MyRequests() {
+  useDocumentTitle('My Requests');
   const queryClient = useQueryClient();
   const [cancellingRequest, setCancellingRequest] = useState(null);
 

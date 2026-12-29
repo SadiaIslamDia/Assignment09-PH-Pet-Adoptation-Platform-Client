@@ -5,6 +5,7 @@ import { Search, SlidersHorizontal, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axiosClient from '../api/axiosClient';
 import { useAuth } from '../context/AuthContext';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 import PetCard from '../components/pets/PetCard';
 import { PetGridSkeleton } from '../components/common/Spinner';
 import { EmptyState, ErrorState } from '../components/common/StateMessage';
@@ -12,6 +13,7 @@ import { EmptyState, ErrorState } from '../components/common/StateMessage';
 const SPECIES_OPTIONS = ['Dog', 'Cat', 'Bird', 'Rabbit', 'Other'];
 
 export default function AllPets() {
+  useDocumentTitle('All Pets');
   const { user } = useAuth();
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();

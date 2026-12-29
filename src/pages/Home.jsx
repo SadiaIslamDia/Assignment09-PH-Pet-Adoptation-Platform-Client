@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import axiosClient from '../api/axiosClient';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 import PetCard from '../components/pets/PetCard';
 import { PetGridSkeleton } from '../components/common/Spinner';
 import { EmptyState, ErrorState } from '../components/common/StateMessage';
@@ -15,6 +16,7 @@ import {
 } from '../components/home/HomeSections';
 
 export default function Home() {
+  useDocumentTitle('Home');
   const {
     data: featuredPets = [],
     isLoading,

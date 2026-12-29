@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion';
 import { Eye, Inbox, Pencil, PlusCircle, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import { Spinner } from '../../components/common/Spinner';
 import { EmptyState, ErrorState } from '../../components/common/StateMessage';
 import PetImage from '../../components/common/PetImage';
@@ -13,6 +14,7 @@ import ConfirmDeleteModal from '../../components/pets/ConfirmDeleteModal';
 import RequestsModal from '../../components/pets/RequestsModal';
 
 export default function MyListings() {
+  useDocumentTitle('My Listings');
   const queryClient = useQueryClient();
   const [editingPet, setEditingPet] = useState(null);
   const [deletingPet, setDeletingPet] = useState(null);

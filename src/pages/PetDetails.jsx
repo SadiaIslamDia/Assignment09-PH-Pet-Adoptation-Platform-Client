@@ -11,6 +11,7 @@ import {
 import toast from 'react-hot-toast';
 import axiosClient from '../api/axiosClient';
 import { useAuth } from '../context/AuthContext';
+import useDocumentTitle from '../hooks/useDocumentTitle';
 import { FullPageSpinner } from '../components/common/Spinner';
 import { ErrorState } from '../components/common/StateMessage';
 import PetImage from '../components/common/PetImage';
@@ -33,6 +34,8 @@ export default function PetDetails() {
       return res.data.pet;
     },
   });
+
+  useDocumentTitle(pet?.name || 'Pet Details');
 
   const { data: wishlistPets = [] } = useQuery({
     queryKey: ['wishlist'],

@@ -3,9 +3,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
 import { useAuth } from '../../context/AuthContext';
+import useDocumentTitle from '../../hooks/useDocumentTitle';
 import PetForm from '../../components/pets/PetForm';
 
 export default function AddPet() {
+  useDocumentTitle('Add Pet');
   const { user } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
