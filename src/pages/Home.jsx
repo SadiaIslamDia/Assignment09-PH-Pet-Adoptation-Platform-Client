@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import axiosClient from '../api/axiosClient';
 import PetCard from '../components/pets/PetCard';
-import { Spinner } from '../components/common/Spinner';
+import { PetGridSkeleton } from '../components/common/Spinner';
 import { EmptyState, ErrorState } from '../components/common/StateMessage';
 import {
   FaqSection,
@@ -101,9 +101,7 @@ export default function Home() {
         </div>
 
         {isLoading ? (
-          <div className="py-12">
-            <Spinner label="Loading featured pets..." />
-          </div>
+          <PetGridSkeleton count={6} />
         ) : isError ? (
           <ErrorState onRetry={refetch} />
         ) : featuredPets.length === 0 ? (

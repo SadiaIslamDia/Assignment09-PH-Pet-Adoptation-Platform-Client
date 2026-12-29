@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { AnimatePresence } from 'framer-motion';
 import { Eye, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
@@ -139,15 +140,17 @@ export default function MyRequests() {
         </div>
       )}
 
-      {cancellingRequest && (
-        <ConfirmDeleteModal
-          title="Cancel Adoption Request?"
-          message={`Are you sure you want to cancel your adoption request for ${cancellingRequest.petName}?`}
-          isDeleting={cancelMutation.isPending}
-          onConfirm={() => cancelMutation.mutate(cancellingRequest._id)}
-          onCancel={() => setCancellingRequest(null)}
-        />
-      )}
+      <AnimatePresence>
+        {cancellingRequest && (
+          <ConfirmDeleteModal
+            title="Cancel Adoption Request?"
+            message={`Are you sure you want to cancel your adoption request for ${cancellingRequest.petName}?`}
+            isDeleting={cancelMutation.isPending}
+            onConfirm={() => cancelMutation.mutate(cancellingRequest._id)}
+            onCancel={() => setCancellingRequest(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

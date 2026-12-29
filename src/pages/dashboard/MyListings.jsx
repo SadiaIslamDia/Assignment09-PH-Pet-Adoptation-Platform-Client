@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { AnimatePresence } from 'framer-motion';
 import { Eye, Inbox, Pencil, PlusCircle, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
@@ -188,23 +189,23 @@ export default function MyListings() {
         </div>
       )}
 
-      {editingPet && (
-        <EditPetModal pet={editingPet} onClose={() => setEditingPet(null)} />
-      )}
-
-      {requestsPet && (
-        <RequestsModal pet={requestsPet} onClose={() => setRequestsPet(null)} />
-      )}
-
-      {deletingPet && (
-        <ConfirmDeleteModal
-          title={`Delete ${deletingPet.name}?`}
-          message="This will permanently remove the pet listing and all adoption requests associated with it."
-          isDeleting={deleteMutation.isPending}
-          onConfirm={() => deleteMutation.mutate(deletingPet._id)}
-          onCancel={() => setDeletingPet(null)}
-        />
-      )}
+      <AnimatePresence>
+        {editingPet && (
+          <EditPetModal pet={editingPet} onClose={() => setEditingPet(null)} />
+        )}
+        {requestsPet && (
+          <RequestsModal pet={requestsPet} onClose={() => setRequestsPet(null)} />
+        )}
+        {deletingPet && (
+          <ConfirmDeleteModal
+            title={`Delete ${deletingPet.name}?`}
+            message="This will permanently remove the pet listing and all adoption requests associated with it."
+            isDeleting={deleteMutation.isPending}
+            onConfirm={() => deleteMutation.mutate(deletingPet._id)}
+            onCancel={() => setDeletingPet(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

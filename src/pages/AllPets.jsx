@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import axiosClient from '../api/axiosClient';
 import { useAuth } from '../context/AuthContext';
 import PetCard from '../components/pets/PetCard';
-import { Spinner } from '../components/common/Spinner';
+import { PetGridSkeleton } from '../components/common/Spinner';
 import { EmptyState, ErrorState } from '../components/common/StateMessage';
 
 const SPECIES_OPTIONS = ['Dog', 'Cat', 'Bird', 'Rabbit', 'Other'];
@@ -212,9 +212,7 @@ export default function AllPets() {
       </div>
 
       {isLoading ? (
-        <div className="py-16">
-          <Spinner label="Fetching pets..." />
-        </div>
+        <PetGridSkeleton count={6} />
       ) : isError ? (
         <ErrorState onRetry={refetch} />
       ) : pets.length === 0 ? (

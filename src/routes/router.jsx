@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import DashboardLayout from '../layouts/DashboardLayout';
 import PrivateRoute from './PrivateRoute';
@@ -41,10 +41,12 @@ const router = createBrowserRouter([
       </PrivateRoute>
     ),
     children: [
+      { index: true, element: <Navigate to="/dashboard/my-listings" replace /> },
       { path: 'my-requests', element: <MyRequests /> },
       { path: 'add-pet', element: <AddPet /> },
       { path: 'my-listings', element: <MyListings /> },
       { path: 'wishlist', element: <Wishlist /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ]);

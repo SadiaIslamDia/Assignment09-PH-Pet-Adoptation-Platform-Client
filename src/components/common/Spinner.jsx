@@ -25,3 +25,23 @@ export function FullPageSpinner({ label = 'Loading HappyTails...' }) {
     </div>
   );
 }
+
+export function PetGridSkeleton({ count = 6 }) {
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading pets">
+      {Array.from({ length: count }).map((_, index) => (
+        <div
+          key={index}
+          className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900"
+        >
+          <div className="aspect-[4/3] w-full animate-pulse bg-stone-200 dark:bg-stone-800" />
+          <div className="space-y-3 p-5">
+            <div className="h-5 w-1/2 animate-pulse rounded bg-stone-200 dark:bg-stone-800" />
+            <div className="h-4 w-2/3 animate-pulse rounded bg-stone-200 dark:bg-stone-800" />
+            <div className="h-9 w-full animate-pulse rounded-xl bg-stone-200 dark:bg-stone-800" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
