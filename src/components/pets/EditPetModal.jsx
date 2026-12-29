@@ -3,9 +3,11 @@ import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
+import useEscapeKey from '../../hooks/useEscapeKey';
 import PetForm from './PetForm';
 
 export default function EditPetModal({ pet, onClose }) {
+  useEscapeKey(onClose);
   const queryClient = useQueryClient();
 
   const updateMutation = useMutation({
@@ -32,6 +34,7 @@ export default function EditPetModal({ pet, onClose }) {
 
   return (
     <div
+      onClick={(e) => e.target === e.currentTarget && onClose()}
       className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 p-4"
       role="dialog"
       aria-modal="true"

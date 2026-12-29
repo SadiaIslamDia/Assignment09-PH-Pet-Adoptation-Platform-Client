@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Calendar, Check, Mail, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
+import useEscapeKey from '../../hooks/useEscapeKey';
 import { Spinner } from '../common/Spinner';
 import { EmptyState, ErrorState } from '../common/StateMessage';
 
@@ -13,6 +14,7 @@ const STATUS_BADGE = {
 };
 
 export default function RequestsModal({ pet, onClose }) {
+  useEscapeKey(onClose);
   const queryClient = useQueryClient();
 
   const {
@@ -51,6 +53,7 @@ export default function RequestsModal({ pet, onClose }) {
 
   return (
     <div
+      onClick={(e) => e.target === e.currentTarget && onClose()}
       className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 p-4"
       role="dialog"
       aria-modal="true"

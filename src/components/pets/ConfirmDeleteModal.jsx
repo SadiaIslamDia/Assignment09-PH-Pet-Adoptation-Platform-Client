@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { AlertTriangle } from 'lucide-react';
+import useEscapeKey from '../../hooks/useEscapeKey';
 
 export default function ConfirmDeleteModal({
   title = 'Delete Listing',
@@ -8,8 +9,13 @@ export default function ConfirmDeleteModal({
   onConfirm,
   onCancel,
 }) {
+  useEscapeKey(() => {
+    if (!isDeleting) onCancel();
+  });
+
   return (
     <div
+      onClick={(e) => e.target === e.currentTarget && !isDeleting && onCancel()}
       className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/60 p-4"
       role="dialog"
       aria-modal="true"
