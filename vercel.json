@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://your-server-url.vercel.app/api/:path*"
+      "destination": "https://pet-adoptation-platform-server.vercel.app/api/:path*"
     },
     {
       "source": "/(.*)",
