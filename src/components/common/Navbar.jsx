@@ -10,7 +10,12 @@ export default function Navbar() {
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    setAvatarError(false);
+  }, [user?.photoURL]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -82,10 +87,12 @@ export default function Navbar() {
                 className="flex items-center gap-2 rounded-full border border-stone-200 bg-white py-1 pl-1 pr-3 text-sm font-medium text-stone-800 transition hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:hover:bg-stone-700"
                 aria-expanded={dropdownOpen}
               >
-                {user.photoURL ? (
+                {user.photoURL && !avatarError ? (
                   <img
                     src={user.photoURL}
                     alt={user.displayName || 'User avatar'}
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarError(true)}
                     className="h-7 w-7 rounded-full object-cover"
                   />
                 ) : (
