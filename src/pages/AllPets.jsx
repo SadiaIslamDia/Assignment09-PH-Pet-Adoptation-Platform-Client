@@ -78,6 +78,7 @@ export default function AllPets() {
   const {
     data: pets = [],
     isLoading,
+    isFetching,
     isError,
     refetch,
   } = useQuery({
@@ -232,19 +233,28 @@ export default function AllPets() {
           }
         />
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {pets.map((pet) => (
-            <PetCard
-              key={pet._id}
-              pet={pet}
-              showAdoptButton
-              isWishlisted={wishlistIds.has(pet._id)}
-              onToggleWishlist={(petId, wishlisted) =>
-                wishlistMutation.mutate({ petId, isWishlisted: wishlisted })
-              }
-            />
-          ))}
-        </div>
+        <>
+          <div className="mb-4 flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
+            <span>
+              Showing <strong className="text-stone-900 dark:text-stone-200">{pets.length}</strong>{' '}
+              {pets.length === 1 ? 'pet' : 'pets'}
+            </span>
+            {isFetching && !isLoading && <span>Updating results...</span>}
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {pets.map((pet) => (
+              <PetCard
+                key={pet._id}
+                pet={pet}
+                showAdoptButton
+                isWishlisted={wishlistIds.has(pet._id)}
+                onToggleWishlist={(petId, wishlisted) =>
+                  wishlistMutation.mutate({ petId, isWishlisted: wishlisted })
+                }
+              />
+            ))}
+          </div>
+        </>
       )}
     </section>
   );
