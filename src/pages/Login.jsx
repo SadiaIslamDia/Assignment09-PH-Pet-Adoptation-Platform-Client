@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { LogIn } from 'lucide-react';
@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
-  const { loginUser, loginWithGoogle } = useAuth();
+  const { user, loginUser, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [submitting, setSubmitting] = useState(false);
@@ -14,6 +14,12 @@ export default function Login() {
   const from = location.state?.from
     ? `${location.state.from.pathname}${location.state.from.search || ''}`
     : '/';
+
+  useEffect(() => {
+    if (user) {
+      navigate(from, { replace: true });
+    }
+  }, [user, from, navigate]);
 
   const {
     register,
@@ -37,7 +43,8 @@ export default function Login() {
   const handleGoogleLogin = async () => {
     setSubmitting(true);
     try {
-      await loginWithGoogle();
+      const signedInUser = await loginWithGoogle();
+      if (!signedInUser) return;
       toast.success('Signed in with Google');
       navigate(from, { replace: true });
     } catch (error) {

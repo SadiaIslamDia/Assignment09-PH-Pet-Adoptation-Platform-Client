@@ -1,9 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
+  getRedirectResult,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateProfile,
 } from 'firebase/auth';
@@ -59,6 +61,10 @@ export function AuthProvider({ children }) {
       await syncJwtCookie(credential.user);
       return credential.user;
     } catch (error) {
+      if (error?.code === 'auth/popup-blocked') {
+        await signInWithRedirect(auth, googleProvider);
+        return null;
+      }
       setLoading(false);
       throw error;
     }
@@ -74,6 +80,7 @@ export function AuthProvider({ children }) {
   };
 
   useEffect(() => {
+    getRedirectResult(auth).catch(() => {});
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       try {
         if (currentUser) {
