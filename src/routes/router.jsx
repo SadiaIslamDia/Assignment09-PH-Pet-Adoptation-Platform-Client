@@ -8,17 +8,10 @@ import NotFound from '../pages/NotFound';
 import Home from '../pages/Home';
 import AllPets from '../pages/AllPets';
 import PetDetails from '../pages/PetDetails';
-
-function Placeholder({ title }) {
-  return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
-      <h1 className="text-2xl font-bold text-stone-900 dark:text-white">{title}</h1>
-      <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
-        This page will be implemented in the next phase.
-      </p>
-    </div>
-  );
-}
+import MyRequests from '../pages/dashboard/MyRequests';
+import AddPet from '../pages/dashboard/AddPet';
+import MyListings from '../pages/dashboard/MyListings';
+import Wishlist from '../pages/dashboard/Wishlist';
 
 const router = createBrowserRouter([
   {
@@ -48,10 +41,10 @@ const router = createBrowserRouter([
       </PrivateRoute>
     ),
     children: [
-      { path: 'my-requests', element: <Placeholder title="My Requests" /> },
-      { path: 'add-pet', element: <Placeholder title="Add Pet" /> },
-      { path: 'my-listings', element: <Placeholder title="My Listings" /> },
-      { path: 'wishlist', element: <Placeholder title="Wishlist" /> },
+      { path: 'my-requests', element: <MyRequests /> },
+      { path: 'add-pet', element: <AddPet /> },
+      { path: 'my-listings', element: <MyListings /> },
+      { path: 'wishlist', element: <Wishlist /> },
     ],
   },
 ]);
