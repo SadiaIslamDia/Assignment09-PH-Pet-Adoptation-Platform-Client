@@ -29,6 +29,23 @@ export default function Login() {
     formState: { errors },
   } = useForm();
 
+  const getFriendlyAuthError = (error) => {
+    switch (error?.code) {
+      case 'auth/user-not-found':
+        return 'No account found with this email. Please create an account first.';
+      case 'auth/invalid-credential':
+        return 'Account not found or incorrect password. Please register if you have not created an account.';
+      case 'auth/wrong-password':
+        return 'Incorrect password. Please try again.';
+      case 'auth/invalid-email':
+        return 'Please enter a valid email address.';
+      case 'auth/too-many-requests':
+        return 'Too many login attempts. Please wait a moment and try again.';
+      default:
+        return 'Could not sign in. Please check your email and password.';
+    }
+  };
+
   const onSubmit = async (data) => {
     setSubmitting(true);
     try {
@@ -36,7 +53,7 @@ export default function Login() {
       toast.success('Welcome back to HappyTails');
       navigate(from, { replace: true });
     } catch (error) {
-      toast.error(error?.message || 'Invalid email or password');
+      toast.error(getFriendlyAuthError(error));
     } finally {
       setSubmitting(false);
     }

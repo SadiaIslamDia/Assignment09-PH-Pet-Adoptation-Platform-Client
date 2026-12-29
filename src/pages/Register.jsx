@@ -33,7 +33,13 @@ export default function Register() {
       toast.success('Account created successfully');
       navigate(from, { replace: true });
     } catch (error) {
-      toast.error(error?.message || 'Registration failed');
+      const message =
+        error?.code === 'auth/email-already-in-use'
+          ? 'An account with this email already exists. Please login instead.'
+          : error?.code === 'auth/invalid-email'
+            ? 'Please enter a valid email address.'
+            : 'Could not create account. Please try again.';
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }
