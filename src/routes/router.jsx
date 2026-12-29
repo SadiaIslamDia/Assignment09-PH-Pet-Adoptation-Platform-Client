@@ -5,6 +5,9 @@ import PrivateRoute from './PrivateRoute';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
 import NotFound from '../pages/NotFound';
+import Home from '../pages/Home';
+import AllPets from '../pages/AllPets';
+import PetDetails from '../pages/PetDetails';
 
 function Placeholder({ title }) {
   return (
@@ -22,13 +25,13 @@ const router = createBrowserRouter([
     path: '/',
     element: <MainLayout />,
     children: [
-      { index: true, element: <Placeholder title="Home" /> },
-      { path: 'pets', element: <Placeholder title="All Pets" /> },
+      { index: true, element: <Home /> },
+      { path: 'pets', element: <AllPets /> },
       {
         path: 'pets/:id',
         element: (
           <PrivateRoute>
-            <Placeholder title="Pet Details" />
+            <PetDetails />
           </PrivateRoute>
         ),
       },
