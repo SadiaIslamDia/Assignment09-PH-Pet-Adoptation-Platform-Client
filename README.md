@@ -1,16 +1,45 @@
-# React + Vite
+# HappyTails — Pet Adoption Platform (Client)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend web application for **HappyTails**, a full-stack pet adoption platform where users can browse pets, submit adoption requests, save wishlists, and manage pet listings.
 
-Currently, two official plugins are available:
+- **Live Website URL**: `https://your-happytails-client.vercel.app` *(update after deployment)*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- **Firebase Authentication + HTTPOnly JWT**: Email/password login and registration with password strength validation, plus Google sign-in, synced with server `httpOnly` JWT cookies.
+- **Persistent Private Routes**: Reloading any private route shows a loading spinner while auth state resolves instead of redirecting logged-in users to Login.
+- **Server-Driven Browse & Discovery**: Debounced name search, multi-species filtering, and sorting by newest, adoption fee, and age synced with URL query parameters.
+- **Adoption Workflow & Owner Dashboard**: Submit adoption requests with pickup dates, manage listings (Total/Available/Adopted stats, Edit modal, Delete confirmation modal), and approve/reject incoming requests.
+- **Wishlist & Dark/Light Theme**: Save favorite pets to MongoDB and toggle between light and dark themes with `localStorage` persistence.
+- **Accessible Motion & Responsive Layout**: Subtle Framer Motion animations respecting `prefers-reduced-motion` and a responsive dashboard drawer on mobile.
 
-## React Compiler
+## NPM Packages Used
+- `react`, `react-dom`
+- `react-router-dom`
+- `@tanstack/react-query`
+- `axios`
+- `react-hook-form`
+- `react-hot-toast`
+- `framer-motion`
+- `lucide-react`
+- `firebase`
+- `tailwindcss`, `@tailwindcss/vite`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Environment Variables
+Create a `.env` file in `pet-adoption-client/` using `.env.example`:
 
-## Expanding the Oxlint configuration
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Local Setup
+```bash
+git clone <your-client-repo-url>
+cd pet-adoption-client
+npm install
+cp .env.example .env
+# Fill in your Firebase Web App credentials in .env
+npm run dev
+```
