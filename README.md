@@ -2,7 +2,7 @@
 
 Frontend web application for **HappyTails**, a full-stack pet adoption platform where users can browse pets, submit adoption requests, save wishlists, and manage pet listings.
 
-- **Live Website URL**: `https://your-happytails-client.vercel.app` *(update after deployment)*
+- **Live Website URL**: `https://assignment09-ph-pet-adoptation-plat.vercel.app`
 
 ## Features
 - **Firebase Authentication + HTTPOnly JWT**: Email/password login and registration with password strength validation, plus Google sign-in, synced with server `httpOnly` JWT cookies.
