@@ -5,6 +5,7 @@ import toast from 'react-hot-toast';
 import axiosClient from '../../api/axiosClient';
 import { Spinner } from '../../components/common/Spinner';
 import { EmptyState, ErrorState } from '../../components/common/StateMessage';
+import PetImage from '../../components/common/PetImage';
 
 export default function Wishlist() {
   const queryClient = useQueryClient();
@@ -73,7 +74,7 @@ export default function Wishlist() {
               className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900"
             >
               <div className="relative aspect-[4/3] bg-stone-100 dark:bg-stone-800">
-                <img
+                <PetImage
                   src={pet.imageUrl}
                   alt={pet.name}
                   className="h-full w-full object-cover"

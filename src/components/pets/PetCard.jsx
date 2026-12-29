@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Heart, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
+import PetImage from '../common/PetImage';
 
 export default function PetCard({
   pet,
@@ -31,11 +32,10 @@ export default function PetCard({
       className="flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md dark:border-stone-800 dark:bg-stone-900"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone-100 dark:bg-stone-800">
-        <img
+        <PetImage
           src={pet.imageUrl}
           alt={`${pet.name} (${pet.species})`}
           className="h-full w-full object-cover transition duration-300 hover:scale-105"
-          loading="lazy"
         />
         <span
           className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold ${

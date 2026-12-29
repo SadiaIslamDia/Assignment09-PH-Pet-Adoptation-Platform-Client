@@ -13,6 +13,7 @@ import axiosClient from '../api/axiosClient';
 import { useAuth } from '../context/AuthContext';
 import { FullPageSpinner } from '../components/common/Spinner';
 import { ErrorState } from '../components/common/StateMessage';
+import PetImage from '../components/common/PetImage';
 
 export default function PetDetails() {
   const { id } = useParams();
@@ -126,7 +127,7 @@ export default function PetDetails() {
         <div className="space-y-6 lg:col-span-2">
           <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
             <div className="relative aspect-[16/10] w-full bg-stone-100 dark:bg-stone-800">
-              <img
+              <PetImage
                 src={pet.imageUrl}
                 alt={pet.name}
                 className="h-full w-full object-cover"

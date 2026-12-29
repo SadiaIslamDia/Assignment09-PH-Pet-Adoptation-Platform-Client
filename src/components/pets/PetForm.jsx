@@ -14,6 +14,7 @@ export default function PetForm({
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -226,15 +227,28 @@ export default function PetForm({
 
       <div>
         <label htmlFor="pet-image" className={labelClass}>
-          Image URL (imgbb or postimage)
+          Image URL (direct link from imgbb or postimage)
         </label>
         <input
           id="pet-image"
           type="url"
           {...register('imageUrl', { required: 'Image URL is required' })}
           className={inputClass}
-          placeholder="https://i.ibb.co/..."
+          placeholder="https://i.ibb.co/... or https://i.postimg.cc/..."
         />
+        <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          Paste the direct image link ending in .jpg, .png, or .webp so it loads properly.
+        </p>
+        {watch('imageUrl') && (
+          <div className="mt-2 h-32 w-48 overflow-hidden rounded-xl border border-stone-200 bg-stone-100 dark:border-stone-700 dark:bg-stone-800">
+            <img
+              src={watch('imageUrl')}
+              alt="Pet preview"
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        )}
         {errors.imageUrl && (
           <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
             {errors.imageUrl.message}
