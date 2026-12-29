@@ -143,6 +143,9 @@ export default function Register() {
               className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               placeholder="At least 6 characters"
             />
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+              Use at least 6 characters, including 1 uppercase and 1 lowercase letter.
+            </p>
             {errors.password && (
               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
                 {errors.password.message}
